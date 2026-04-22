@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas Daring Pancasila Kelas 4</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Bubblegum+Sans&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', sans-serif; }
+
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
+@keyframes slideUp { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+@keyframes pulse-glow { 0%,100%{box-shadow:0 0 8px rgba(255,165,0,0.4)} 50%{box-shadow:0 0 25px rgba(255,165,0,0.8)} }
+@keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes wave { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(15deg)} 75%{transform:rotate(-15deg)} }
+
+.float-anim { animation: float 3s ease-in-out infinite; }
+.float-anim-d1 { animation: float 3.5s ease-in-out 0.3s infinite; }
+.float-anim-d2 { animation: float 4s ease-in-out 0.6s infinite; }
+.blink-text { animation: blink 1s ease-in-out infinite; }
+.slide-up { animation: slideUp 0.6s ease-out forwards; }
+.slide-up-d1 { animation: slideUp 0.6s 0.15s ease-out forwards; opacity:0; }
+.slide-up-d2 { animation: slideUp 0.6s 0.3s ease-out forwards; opacity:0; }
+.pulse-btn { animation: pulse-glow 2s ease-in-out infinite; }
+.spin-slow { animation: spin-slow 20s linear infinite; }
+.wave-anim { animation: wave 2s ease-in-out infinite; }
+
+.army-gradient { background: linear-gradient(135deg, #3d5a1e 0%, #5a7a2d 30%, #8B6914 70%, #D4881C 100%); }
+.army-card { background: linear-gradient(145deg, rgba(61,90,30,0.08), rgba(212,136,28,0.08)); border: 2px solid rgba(61,90,30,0.2); }
+.army-card:hover { border-color: rgba(212,136,28,0.5); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(61,90,30,0.15); }
+
+.page { display:none; height:100%; overflow-y:auto; }
+.page.active { display:block; }
+
+.option-btn { transition: all 0.2s; }
+.option-btn:hover { transform: scale(1.02); }
+.option-btn.selected { background: linear-gradient(135deg,#3d5a1e,#5a7a2d); color:white; border-color:#3d5a1e; }
+.option-btn.correct { background: linear-gradient(135deg,#16a34a,#22c55e); color:white; border-color:#16a34a; }
+.option-btn.wrong { background: linear-gradient(135deg,#dc2626,#ef4444); color:white; border-color:#dc2626; }
+
+.materi-section { border-left: 4px solid #D4881C; padding-left: 1rem; margin-bottom: 1.5rem; }
+
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-track { background:rgba(61,90,30,0.05); }
+::-webkit-scrollbar-thumb { background:rgba(61,90,30,0.3); border-radius:4px; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto" style="background:#f7f5f0;"><!-- ==================== DASHBOARD ==================== -->
+   <div id="page-dashboard" class="page active">
+    <div class="army-gradient min-h-full flex flex-col items-center justify-center p-6 relative overflow-hidden"><!-- Decorative BG elements -->
+     <div class="absolute top-8 left-8 spin-slow opacity-20" style="font-size:80px;">
+      ⭐
+     </div>
+     <div class="absolute bottom-12 right-10 spin-slow opacity-15" style="font-size:100px;">
+      🌟
+     </div>
+     <div class="absolute top-20 right-20 float-anim opacity-20" style="font-size:50px;">
+      📖
+     </div>
+     <div class="absolute bottom-20 left-16 float-anim-d1 opacity-20" style="font-size:50px;">
+      ✏️
+     </div><!-- Main Card -->
+     <div class="bg-white/95 backdrop-blur rounded-3xl shadow-2xl max-w-lg w-full p-8 text-center slide-up relative"><!-- Computer & Garuda illustration -->
+      <div class="flex justify-center gap-4 mb-4">
+       <div class="float-anim text-6xl">
+        💻
+       </div>
+       <div class="float-anim-d1 text-6xl">
+        🦅
+       </div>
+       <div class="float-anim-d2 text-6xl">
+        📜
+       </div>
+      </div><!-- Garuda SVG -->
+      <div class="mx-auto mb-4" style="width:80px;height:80px;">
+       <svg viewbox="0 0 100 100" class="w-full h-full"><circle cx="50" cy="50" r="45" fill="#D4881C" opacity="0.15" /> <text x="50" y="58" text-anchor="middle" font-size="42">
+         🇮🇩
+        </text>
+       </svg>
+      </div>
+      <div class="inline-block px-4 py-1 rounded-full text-sm font-bold text-white mb-3" style="background:linear-gradient(90deg,#3d5a1e,#D4881C);">
+       📚 Pendidikan Pancasila
+      </div>
+      <h1 id="dash-title" class="text-2xl md:text-3xl font-black mb-2" style="font-family:'Bubblegum Sans',cursive;color:#3d5a1e;">Selamat Datang di Tugas Daring 4</h1>
+      <p id="dash-date" class="text-lg font-bold mb-1" style="color:#D4881C;">📅 Kamis, 23 April 2026</p>
+      <p class="text-sm text-gray-500 mb-2">Kelas 4 SD</p>
+      <div class="bg-gradient-to-r from-green-50 to-orange-50 rounded-xl p-4 mb-6 text-left">
+       <p class="font-bold text-sm mb-1" style="color:#3d5a1e;">📖 Bab: Pancasila dalam Diriku</p>
+       <p class="text-sm text-gray-600">Materi: Sejarah Perumusan Pancasila &amp; Peran BPUPKI</p>
+      </div><!-- Wave hand -->
+      <div class="text-4xl wave-anim mb-4">
+       👋
+      </div><button onclick="goTo('beranda')" class="pulse-btn w-full py-4 rounded-2xl text-white font-black text-lg tracking-wide transition-all hover:scale-105 active:scale-95" style="background:linear-gradient(135deg,#3d5a1e,#5a7a2d,#D4881C);"> 🚀 Ayo Mulai! </button>
+      <p class="text-xs text-gray-400 mt-4">Belajar sambil bermain, yuk! 🎉</p>
+     </div>
+    </div>
+   </div><!-- ==================== BERANDA ==================== -->
+   <div id="page-beranda" class="page">
+    <div class="min-h-full p-4 md:p-8" style="background:linear-gradient(180deg,#f7f5f0,#f0ebe0);"><!-- Header -->
+     <div class="max-w-2xl mx-auto mb-6 slide-up"><button onclick="goTo('dashboard')" class="flex items-center gap-2 text-sm font-bold mb-4 hover:underline" style="color:#3d5a1e;"> <i data-lucide="arrow-left" style="width:18px;height:18px;"></i> Kembali </button>
+      <div class="text-center">
+       <div class="flex justify-center gap-3 mb-3"><span class="text-4xl float-anim">🦅</span> <span class="text-4xl float-anim-d1">⭐</span>
+       </div>
+       <h2 class="text-2xl font-black" style="font-family:'Bubblegum Sans',cursive;color:#3d5a1e;">Beranda Tugas Daring</h2>
+       <p class="text-sm text-gray-500 mt-1">Pilih menu di bawah ini, ya!</p>
+      </div>
+     </div>
+     <div class="max-w-2xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5"><!-- Pelajari Materi -->
+      <div onclick="goTo('materi')" class="army-card rounded-2xl p-6 cursor-pointer transition-all slide-up-d1" style="background:white;">
+       <div class="text-5xl mb-4 text-center float-anim">
+        📖
+       </div>
+       <h3 class="text-xl font-black text-center mb-2" style="color:#3d5a1e;">Pelajari Materi</h3>
+       <p class="text-sm text-gray-500 text-center mb-4">Baca dan pahami sejarah perumusan Pancasila &amp; peran BPUPKI</p>
+       <div class="flex justify-center"><span class="inline-flex items-center gap-1 px-4 py-2 rounded-full text-sm font-bold text-white" style="background:#3d5a1e;"> <i data-lucide="book-open" style="width:16px;height:16px;"></i> Buka Materi </span>
+       </div>
+      </div><!-- Kerjakan Tugas -->
+      <div onclick="goTo('tugas')" class="army-card rounded-2xl p-6 cursor-pointer transition-all slide-up-d2" style="background:white;">
+       <div class="text-5xl mb-4 text-center float-anim-d1">
+        ✍️
+       </div>
+       <h3 class="text-xl font-black text-center mb-2" style="color:#D4881C;">Kerjakan Tugas</h3>
+       <p class="text-sm text-gray-500 text-center mb-4">10 soal pilihan ganda + 5 soal isian singkat</p>
+       <div class="flex justify-center"><span class="inline-flex items-center gap-1 px-4 py-2 rounded-full text-sm font-bold text-white" style="background:#D4881C;"> <i data-lucide="pen-tool" style="width:16px;height:16px;"></i> Mulai Tugas </span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- ==================== MATERI ==================== -->
+   <div id="page-materi" class="page">
+    <div class="min-h-full p-4 md:p-8" style="background:linear-gradient(180deg,#f7f5f0,#f0ebe0);">
+     <div class="max-w-3xl mx-auto"><button onclick="goTo('beranda')" class="flex items-center gap-2 text-sm font-bold mb-4 hover:underline" style="color:#3d5a1e;"> <i data-lucide="arrow-left" style="width:18px;height:18px;"></i> Kembali ke Beranda </button>
+      <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 slide-up">
+       <div class="text-center mb-6">
+        <div class="flex justify-center gap-2 mb-2"><span class="text-4xl">📜</span><span class="text-4xl">🇮🇩</span>
+        </div>
+        <h2 class="text-2xl font-black" style="font-family:'Bubblegum Sans',cursive;color:#3d5a1e;">Sejarah Perumusan Pancasila</h2>
+        <p class="text-sm" style="color:#D4881C;">Peran BPUPKI dalam Lahirnya Pancasila</p>
+       </div><!-- Tujuan Pembelajaran -->
+       <div class="rounded-xl p-4 mb-6" style="background:linear-gradient(135deg,rgba(61,90,30,0.1),rgba(212,136,28,0.1));border:2px dashed #3d5a1e;">
+        <p class="font-bold text-sm mb-1" style="color:#3d5a1e;">🎯 Tujuan Pembelajaran:</p>
+        <p class="text-sm text-gray-700">Menceritakan kembali sejarah perumusan Pancasila secara kronologis, khususnya peran BPUPKI.</p>
+       </div><!-- MATERI 1 -->
+       <div class="materi-section">
+        <h3 class="text-lg font-black mb-2" style="color:#3d5a1e;">🏛️ 1. Apa itu BPUPKI?</h3>
+        <p class="text-sm text-gray-700 mb-2 leading-relaxed"><strong>BPUPKI</strong> adalah singkatan dari <strong>Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia</strong>. Dalam bahasa Jepang disebut <em>Dokuritsu Junbi Cosakai</em>.</p>
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-3 rounded-r-lg mb-2">
+         <p class="text-sm text-gray-700">📌 <strong>Dibentuk:</strong> 29 April 1945 oleh pemerintah Jepang.</p>
+         <p class="text-sm text-gray-700">👤 <strong>Ketua:</strong> dr. K.R.T. Radjiman Wedyodiningrat</p>
+         <p class="text-sm text-gray-700">👥 <strong>Wakil Ketua:</strong> Ichibangase (Jepang) dan R.P. Soeroso (Indonesia)</p>
+         <p class="text-sm text-gray-700">👨‍👩‍👧‍👦 <strong>Anggota:</strong> 67 orang (62 orang Indonesia, 5 orang Jepang)</p>
+        </div>
+        <p class="text-sm text-gray-700 leading-relaxed">BPUPKI bertugas <strong>menyelidiki dan merumuskan dasar negara Indonesia</strong> yang akan merdeka. Badan ini sangat penting karena menjadi tempat pertama kali para tokoh bangsa Indonesia berdiskusi tentang dasar negara.</p>
+       </div><!-- MATERI 2 -->
+       <div class="materi-section">
+        <h3 class="text-lg font-black mb-2" style="color:#3d5a1e;">📅 2. Sidang Pertama BPUPKI (29 Mei – 1 Juni 1945)</h3>
+        <p class="text-sm text-gray-700 mb-3 leading-relaxed">Sidang pertama membahas tentang <strong>dasar negara Indonesia merdeka</strong>. Tiga tokoh penting menyampaikan usulan:</p><!-- Tokoh cards -->
+        <div class="space-y-3 mb-3">
+         <div class="bg-green-50 rounded-xl p-4 border border-green-200">
+          <div class="flex items-start gap-3"><span class="text-3xl">👤</span>
+           <div>
+            <p class="font-bold text-sm" style="color:#3d5a1e;">Mohammad Yamin (29 Mei 1945)</p>
+            <p class="text-xs text-gray-600 mb-1">Mengusulkan 5 dasar negara secara lisan dan tertulis:</p>
+            <ol class="text-xs text-gray-600 list-decimal ml-4 space-y-0.5">
+             <li>Peri Kebangsaan</li>
+             <li>Peri Kemanusiaan</li>
+             <li>Peri Ketuhanan</li>
+             <li>Peri Kerakyatan</li>
+             <li>Kesejahteraan Rakyat</li>
+            </ol>
+           </div>
+          </div>
+         </div>
+         <div class="bg-orange-50 rounded-xl p-4 border border-orange-200">
+          <div class="flex items-start gap-3"><span class="text-3xl">👤</span>
+           <div>
+            <p class="font-bold text-sm" style="color:#D4881C;">Mr. Soepomo (31 Mei 1945)</p>
+            <p class="text-xs text-gray-600 mb-1">Mengusulkan dasar negara dengan ide <strong>negara integralistik</strong>:</p>
+            <ol class="text-xs text-gray-600 list-decimal ml-4 space-y-0.5">
+             <li>Persatuan</li>
+             <li>Kekeluargaan</li>
+             <li>Keseimbangan Lahir dan Batin</li>
+             <li>Musyawarah</li>
+             <li>Keadilan Rakyat</li>
+            </ol>
+           </div>
+          </div>
+         </div>
+         <div class="rounded-xl p-4 border-2" style="background:linear-gradient(135deg,#f0fdf4,#fef9ee);border-color:#3d5a1e;">
+          <div class="flex items-start gap-3"><span class="text-3xl">👤</span>
+           <div>
+            <p class="font-bold text-sm" style="color:#3d5a1e;">Ir. Soekarno (1 Juni 1945) ⭐</p>
+            <p class="text-xs text-gray-600 mb-1">Mengusulkan dasar negara yang diberi nama <strong>"PANCASILA"</strong>:</p>
+            <ol class="text-xs text-gray-600 list-decimal ml-4 space-y-0.5">
+             <li>Kebangsaan Indonesia (Nasionalisme)</li>
+             <li>Internasionalisme (Perikemanusiaan)</li>
+             <li>Mufakat atau Demokrasi</li>
+             <li>Kesejahteraan Sosial</li>
+             <li>Ketuhanan Yang Maha Esa</li>
+            </ol>
+            <div class="mt-2 bg-white rounded-lg p-2 border border-green-300">
+             <p class="text-xs font-bold" style="color:#3d5a1e;">💡 Tanggal 1 Juni diperingati sebagai <strong>Hari Lahir Pancasila</strong> karena pada hari itu nama "Pancasila" pertama kali diucapkan oleh Ir. Soekarno.</p>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- MATERI 3 -->
+       <div class="materi-section">
+        <h3 class="text-lg font-black mb-2" style="color:#3d5a1e;">🤝 3. Panitia Sembilan &amp; Piagam Jakarta</h3>
+        <p class="text-sm text-gray-700 mb-2 leading-relaxed">Setelah sidang pertama, dibentuk <strong>Panitia Sembilan</strong> (Panitia Kecil) yang terdiri dari 9 orang tokoh untuk merumuskan dasar negara. Panitia ini diketuai oleh <strong>Ir. Soekarno</strong>.</p>
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-2">
+         <p class="text-xs font-bold text-blue-800 mb-1">📝 9 Anggota Panitia Sembilan:</p>
+         <p class="text-xs text-blue-700">Ir. Soekarno, Drs. Moh. Hatta, Mr. A.A. Maramis, Abikoesno Tjokrosoejoso, Abdul Kahar Muzakkir, H. Agus Salim, Mr. Achmad Soebardjo, Mr. Mohammad Yamin, dan K.H. Wahid Hasjim.</p>
+        </div>
+        <p class="text-sm text-gray-700 mb-2 leading-relaxed">Pada <strong>22 Juni 1945</strong>, Panitia Sembilan berhasil merumuskan rancangan dasar negara yang dikenal sebagai <strong>"Piagam Jakarta"</strong> (<em>Jakarta Charter</em>).</p>
+       </div><!-- MATERI 4 -->
+       <div class="materi-section">
+        <h3 class="text-lg font-black mb-2" style="color:#3d5a1e;">📅 4. Sidang Kedua BPUPKI (10–17 Juli 1945)</h3>
+        <p class="text-sm text-gray-700 mb-2 leading-relaxed">Sidang kedua membahas <strong>rancangan Undang-Undang Dasar (UUD)</strong> untuk negara Indonesia. Dalam sidang ini:</p>
+        <ul class="text-sm text-gray-700 list-disc ml-5 mb-2 space-y-1">
+         <li>Membahas rancangan UUD yang terdiri dari pembukaan dan batang tubuh</li>
+         <li>Piagam Jakarta dijadikan rancangan Pembukaan UUD</li>
+         <li>Membahas bentuk negara (Republik), wilayah negara, dan kewarganegaraan</li>
+        </ul>
+       </div><!-- MATERI 5 -->
+       <div class="materi-section">
+        <h3 class="text-lg font-black mb-2" style="color:#3d5a1e;">🇮🇩 5. Pengesahan Pancasila (18 Agustus 1945)</h3>
+        <p class="text-sm text-gray-700 mb-2 leading-relaxed">Setelah Indonesia merdeka pada <strong>17 Agustus 1945</strong>, keesokan harinya <strong>PPKI (Panitia Persiapan Kemerdekaan Indonesia)</strong> mengesahkan:</p>
+        <ul class="text-sm text-gray-700 list-disc ml-5 mb-2 space-y-1">
+         <li><strong>UUD 1945</strong> sebagai konstitusi negara</li>
+         <li><strong>Pancasila</strong> sebagai dasar negara yang tercantum dalam Pembukaan UUD 1945</li>
+         <li>Memilih <strong>Ir. Soekarno</strong> sebagai Presiden dan <strong>Drs. Moh. Hatta</strong> sebagai Wakil Presiden</li>
+        </ul>
+        <div class="rounded-xl p-4 mt-3" style="background:linear-gradient(135deg,rgba(61,90,30,0.1),rgba(212,136,28,0.1));border:2px solid #3d5a1e;">
+         <p class="font-bold text-sm mb-2" style="color:#3d5a1e;">⭐ Pancasila yang Disahkan (Rumusan Final):</p>
+         <ol class="text-sm text-gray-700 list-decimal ml-5 space-y-1 font-semibold">
+          <li>Ketuhanan Yang Maha Esa</li>
+          <li>Kemanusiaan yang Adil dan Beradab</li>
+          <li>Persatuan Indonesia</li>
+          <li>Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan</li>
+          <li>Keadilan Sosial bagi Seluruh Rakyat Indonesia</li>
+         </ol>
+        </div>
+       </div><!-- Timeline ringkas -->
+       <div class="bg-gradient-to-r from-green-50 to-orange-50 rounded-xl p-4 mt-4">
+        <p class="font-bold text-sm mb-3 text-center" style="color:#3d5a1e;">📌 Kronologi Singkat</p>
+        <div class="space-y-2 text-xs">
+         <div class="flex gap-2 items-start">
+          <span class="font-bold whitespace-nowrap" style="color:#D4881C;">29 Apr 1945</span><span class="text-gray-600">→ BPUPKI dibentuk</span>
+         </div>
+         <div class="flex gap-2 items-start">
+          <span class="font-bold whitespace-nowrap" style="color:#D4881C;">29 Mei 1945</span><span class="text-gray-600">→ Moh. Yamin mengusulkan dasar negara</span>
+         </div>
+         <div class="flex gap-2 items-start">
+          <span class="font-bold whitespace-nowrap" style="color:#D4881C;">31 Mei 1945</span><span class="text-gray-600">→ Mr. Soepomo mengusulkan dasar negara</span>
+         </div>
+         <div class="flex gap-2 items-start">
+          <span class="font-bold whitespace-nowrap" style="color:#D4881C;">1 Jun 1945</span><span class="text-gray-600">→ Ir. Soekarno mengusulkan nama "Pancasila"</span>
+         </div>
+         <div class="flex gap-2 items-start">
+          <span class="font-bold whitespace-nowrap" style="color:#D4881C;">22 Jun 1945</span><span class="text-gray-600">→ Piagam Jakarta dirumuskan oleh Panitia Sembilan</span>
+         </div>
+         <div class="flex gap-2 items-start">
+          <span class="font-bold whitespace-nowrap" style="color:#D4881C;">10-17 Jul 1945</span><span class="text-gray-600">→ Sidang kedua BPUPKI (rancangan UUD)</span>
+         </div>
+         <div class="flex gap-2 items-start">
+          <span class="font-bold whitespace-nowrap" style="color:#D4881C;">17 Agu 1945</span><span class="text-gray-600">→ Proklamasi Kemerdekaan Indonesia</span>
+         </div>
+         <div class="flex gap-2 items-start">
+          <span class="font-bold whitespace-nowrap" style="color:#D4881C;">18 Agu 1945</span><span class="text-gray-600">→ Pancasila &amp; UUD 1945 disahkan oleh PPKI</span>
+         </div>
+        </div>
+       </div>
+       <div class="text-center mt-6"><button onclick="goTo('beranda')" class="px-6 py-3 rounded-xl text-white font-bold transition-all hover:scale-105" style="background:linear-gradient(135deg,#3d5a1e,#D4881C);"> ✅ Selesai Membaca, Kembali ke Beranda </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- ==================== TUGAS ==================== -->
+   <div id="page-tugas" class="page">
+    <div class="min-h-full p-4 md:p-8" style="background:linear-gradient(180deg,#f7f5f0,#f0ebe0);">
+     <div class="max-w-3xl mx-auto"><button onclick="goTo('beranda')" class="flex items-center gap-2 text-sm font-bold mb-4 hover:underline" style="color:#3d5a1e;"> <i data-lucide="arrow-left" style="width:18px;height:18px;"></i> Kembali ke Beranda </button>
+      <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 slide-up">
+       <div class="text-center mb-4"><span class="text-4xl">✍️</span>
+        <h2 class="text-2xl font-black mt-2" style="font-family:'Bubblegum Sans',cursive;color:#3d5a1e;">Tugas Daring</h2>
+        <p class="text-sm" style="color:#D4881C;">Sejarah Perumusan Pancasila &amp; Peran BPUPKI</p>
+       </div><!-- PERINTAH BERKEDIP -->
+       <div class="rounded-xl p-4 mb-4 text-center" style="background:linear-gradient(135deg,#3d5a1e,#D4881C);">
+        <p class="blink-text text-white font-black text-lg md:text-xl tracking-wide" style="text-shadow:0 0 10px rgba(255,255,255,0.5);">✏️ AYO TULIS JAWABANMU DI BUKU! ✏️</p>
+       </div><!-- Instruksi -->
+       <div class="bg-yellow-50 border-2 border-yellow-300 rounded-xl p-4 mb-6">
+        <p class="font-bold text-sm mb-2" style="color:#3d5a1e;">📋 Petunjuk Pengerjaan:</p>
+        <ol class="text-sm text-gray-700 list-decimal ml-5 space-y-1">
+         <li><strong>Baca</strong> setiap soal dengan teliti dan saksama.</li>
+         <li><strong>Tulis ulang soal</strong> di buku tugasmu dengan rapi.</li>
+         <li><strong>Pilihan Ganda (10 soal):</strong> Tulis nomor soal dan pilih jawaban yang paling tepat (A, B, C, atau D).</li>
+         <li><strong>Isian Singkat (5 soal):</strong> Tulis nomor soal dan jawab dengan singkat dan jelas.</li>
+         <li>Setelah selesai, <strong>kumpulkan buku tugasmu</strong> kepada guru.</li>
+        </ol>
+       </div><!-- ===== PILIHAN GANDA ===== -->
+       <div class="mb-8">
+        <div class="flex items-center gap-2 mb-4">
+         <div class="px-3 py-1 rounded-full text-white text-sm font-bold" style="background:#3d5a1e;">
+          A
+         </div>
+         <h3 class="text-lg font-black" style="color:#3d5a1e;">Pilihan Ganda (10 Soal)</h3>
+        </div>
+        <p class="text-xs text-gray-500 mb-4 italic">Pilihlah satu jawaban yang paling tepat!</p>
+        <div id="pg-container" class="space-y-5"></div>
+       </div><!-- ===== ISIAN SINGKAT ===== -->
+       <div class="mb-8">
+        <div class="flex items-center gap-2 mb-4">
+         <div class="px-3 py-1 rounded-full text-white text-sm font-bold" style="background:#D4881C;">
+          B
+         </div>
+         <h3 class="text-lg font-black" style="color:#D4881C;">Isian Singkat (5 Soal)</h3>
+        </div>
+        <p class="text-xs text-gray-500 mb-4 italic">Jawablah pertanyaan berikut dengan singkat dan tepat!</p>
+        <div id="isian-container" class="space-y-4"></div>
+       </div><!-- Perintah berkedip bawah -->
+       <div class="text-center mt-6"><button onclick="goTo('beranda')" class="px-6 py-3 rounded-xl text-white font-bold transition-all hover:scale-105" style="background:linear-gradient(135deg,#3d5a1e,#D4881C);"> 🏠 Kembali ke Beranda </button>
+       </div>
+       <div class="text-center mt-8 mb-4">
+        <p class="text-lg font-black" style="color:#3d5a1e;">🎉 Selamat Mengerjakan! 🎉</p>
+        <p class="text-sm text-gray-500 mt-2">Ingat: Kerjakan dengan teliti dan jujur!</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+// ===== SOAL DATA =====
+const pgSoal = [
+  { q: "BPUPKI adalah singkatan dari ...", icon: "🏛️",
+    opts: ["Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia", "Badan Pemeriksa Usaha-Usaha Persiapan Kemerdekaan Indonesia", "Badan Penyelidik Usaha-Usaha Pembangunan Kemerdekaan Indonesia", "Badan Penasehat Usaha-Usaha Persiapan Kemerdekaan Indonesia"] },
+  { q: "BPUPKI dibentuk pada tanggal ...", icon: "📅",
+    opts: ["29 April 1945", "29 Mei 1945", "1 Juni 1945", "17 Agustus 1945"] },
+  { q: "Siapakah ketua BPUPKI?", icon: "👤",
+    opts: ["dr. K.R.T. Radjiman Wedyodiningrat", "Ir. Soekarno", "Drs. Moh. Hatta", "Mr. Mohammad Yamin"] },
+  { q: "Tokoh yang pertama kali mengusulkan dasar negara dalam sidang BPUPKI adalah ...", icon: "🎤",
+    opts: ["Mr. Mohammad Yamin", "Ir. Soekarno", "Mr. Soepomo", "Drs. Moh. Hatta"] },
+  { q: "Nama 'Pancasila' pertama kali diucapkan oleh ...", icon: "⭐",
+    opts: ["Ir. Soekarno", "Mr. Mohammad Yamin", "Mr. Soepomo", "dr. Radjiman Wedyodiningrat"] },
+  { q: "Hari Lahir Pancasila diperingati setiap tanggal ...", icon: "🎂",
+    opts: ["1 Juni", "29 Mei", "17 Agustus", "22 Juni"] },
+  { q: "Piagam Jakarta dirumuskan oleh ...", icon: "📜",
+    opts: ["Panitia Sembilan", "Panitia Lima", "BPUPKI", "PPKI"] },
+  { q: "Sidang pertama BPUPKI berlangsung pada ...", icon: "📅",
+    opts: ["29 Mei – 1 Juni 1945", "10 – 17 Juli 1945", "29 April 1945", "18 Agustus 1945"] },
+  { q: "Sidang kedua BPUPKI membahas tentang ...", icon: "📝",
+    opts: ["Rancangan Undang-Undang Dasar", "Dasar negara", "Pemilihan presiden", "Bendera dan lagu kebangsaan"] },
+  { q: "Pancasila dan UUD 1945 disahkan pada tanggal ...", icon: "🇮🇩",
+    opts: ["18 Agustus 1945", "17 Agustus 1945", "1 Juni 1945", "22 Juni 1945"] },
+];
+
+const isianSoal = [
+  { q: "Sebutkan nama lengkap BPUPKI dalam bahasa Indonesia!", icon: "🏛️" },
+  { q: "Siapa saja tiga tokoh yang mengusulkan dasar negara dalam sidang pertama BPUPKI?", icon: "👥" },
+  { q: "Apa nama rancangan dasar negara yang dirumuskan oleh Panitia Sembilan pada 22 Juni 1945?", icon: "📜" },
+  { q: "Sebutkan sila pertama Pancasila yang telah disahkan!", icon: "⭐" },
+  { q: "Badan apa yang mengesahkan Pancasila dan UUD 1945 pada 18 Agustus 1945?", icon: "🇮🇩" },
+];
+
+// ===== RENDER SOAL =====
+function renderPG() {
+  const c = document.getElementById('pg-container');
+  c.innerHTML = pgSoal.map((s, i) => `
+    <div class="rounded-xl border-2 border-gray-100 p-4 hover:border-green-200 transition-all">
+      <p class="font-bold text-sm mb-3" style="color:#3d5a1e;">${s.icon} ${i+1}. ${s.q}</p>
+      <div class="grid grid-cols-1 gap-2">
+        ${s.opts.map((o, j) => `
+          <div class="option-btn border-2 border-gray-200 rounded-lg px-3 py-2 text-sm cursor-default flex items-start gap-2">
+            <span class="font-bold min-w-[20px]" style="color:#D4881C;">${String.fromCharCode(65+j)}.</span>
+            <span class="text-gray-700">${o}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderIsian() {
+  const c = document.getElementById('isian-container');
+  c.innerHTML = isianSoal.map((s, i) => `
+    <div class="rounded-xl border-2 border-gray-100 p-4 hover:border-orange-200 transition-all">
+      <p class="font-bold text-sm mb-2" style="color:#D4881C;">${s.icon} ${i+1}. ${s.q}</p>
+      <div class="border-b-2 border-dashed border-gray-300 py-2">
+        <p class="text-xs text-gray-400 italic">Jawab: ..........................................</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== NAVIGATION =====
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    target.scrollTop = 0;
+  }
+  if (page === 'tugas') { renderPG(); renderIsian(); }
+  setTimeout(() => lucide.createIcons(), 50);
+}
+
+// ===== ELEMENT SDK =====
+const defaultConfig = {
+  welcome_title: 'Selamat Datang di Tugas Daring 4',
+  date_text: 'Kamis, 23 April 2026',
+  subject_text: 'Pendidikan Pancasila',
+  background_color: '#3d5a1e',
+  surface_color: '#ffffff',
+  text_color: '#3d5a1e',
+  accent_color: '#D4881C',
+  secondary_action_color: '#5a7a2d',
+  font_family: 'Nunito',
+  font_size: 16
+};
+
+function applyConfig(config) {
+  const t = (k) => config[k] || defaultConfig[k];
+  const el = (id) => document.getElementById(id);
+  if (el('dash-title')) el('dash-title').textContent = t('welcome_title');
+  if (el('dash-date')) el('dash-date').textContent = '📅 ' + t('date_text');
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => {
+    const c = (key) => ({
+      get: () => config[key] || defaultConfig[key],
+      set: (v) => { config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+    });
+    return {
+      recolorables: [c('background_color'), c('surface_color'), c('text_color'), c('accent_color'), c('secondary_action_color')],
+      borderables: [],
+      fontEditable: c('font_family'),
+      fontSizeable: c('font_size')
+    };
+  },
+  mapToEditPanelValues: (config) => new Map([
+    ['welcome_title', config.welcome_title || defaultConfig.welcome_title],
+    ['date_text', config.date_text || defaultConfig.date_text],
+    ['subject_text', config.subject_text || defaultConfig.subject_text]
+  ])
+});
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+  applyConfig(defaultConfig);
+});
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f048c9d67e7fdcf',t:'MTc3Njg2MDA3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
